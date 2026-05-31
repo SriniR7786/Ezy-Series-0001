@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EzyLearn Splash Screen</title>
+    <style>
+      :root {
+        --blue: #0b59e8;
+        --text: #0d5bed;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #ffffff;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #111827;
+      }
+
+      body.is-landing {
+        background: #f7f9fd;
+      }
+
+      .screen {
+        width: min(100%, 430px);
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: clamp(54px, 10svh, 86px) 24px clamp(34px, 6svh, 50px);
+        display: grid;
+        grid-template-rows: auto minmax(340px, 1fr) auto;
+        justify-items: center;
+        overflow: hidden;
+      }
+
+      .screen[hidden] {
+        display: none;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .brand {
+        width: min(205px, 58vw);
+        height: auto;
+      }
+
+      .art {
+        width: min(62vw, 238px);
+        max-height: min(42svh, 346px);
+        align-self: center;
+        margin-top: clamp(26px, 5svh, 56px);
+        object-fit: contain;
+      }
+
+      .launch-button {
+        width: min(220px, calc(100vw - 72px));
+        min-height: 75px;
+        border: 0;
+        border-radius: 7px;
+        background: #0e57d2;
+        color: #ffffff;
+        font: 800 clamp(18px, 5vw, 20px) / 1.1 Inter, ui-sans-serif, system-ui, sans-serif;
+        box-shadow: 0 10px 22px rgb(14 87 210 / 0.12);
+        cursor: pointer;
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+
+      .launch-button:hover {
+        background: #0a50ca;
+        box-shadow: 0 14px 28px rgb(14 87 210 / 0.18);
+        transform: translateY(-1px);
+      }
+
+      .launch-button:active {
+        transform: translateY(0);
+      }
+
+      .launch-button:focus-visible {
+        outline: 3px solid rgb(11 89 232 / 0.32);
+        outline-offset: 4px;
+      }
+
+      @media (max-height: 700px) {
+        .screen {
+          padding-top: 36px;
+          padding-bottom: 24px;
+          grid-template-rows: auto 1fr auto;
+        }
+
+        .art {
+          width: min(50vw, 188px);
+          max-height: 290px;
+          margin-top: 12px;
+        }
+
+        .launch-button {
+          min-height: 64px;
+        }
+      }
+
+      @media (min-width: 700px) {
+        body {
+          background: #f7f9fd;
+        }
+
+        .screen {
+          background: #ffffff;
+          box-shadow: 0 24px 70px rgb(13 28 54 / 0.08);
+        }
+      }
+
+      .landing {
+        width: min(100%, 430px);
+        min-height: 100svh;
+        margin: 0 auto;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .landing-header {
+        height: 80px;
+        padding: 15px 16px 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border-bottom: 1px solid #e4e4e4;
+      }
+
+      .logo-button {
+        width: 130px;
+        margin-right: auto;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .landing-logo {
+        width: 130px;
+        height: auto;
+        display: block;
+      }
+
+      .logo-button:focus-visible {
+        outline: 3px solid rgb(11 89 232 / 0.32);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .icon-button {
+        position: relative;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: #12316c;
+        cursor: pointer;
+      }
+
+      .badge {
+        position: absolute;
+        top: -4px;
+        right: -3px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: #e32334;
+        color: #ffffff;
+        font-size: 9px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #f1bb7a;
+      }
+
+      .landing-content {
+        padding: 24px 8px 36px;
+      }
+
+      .greeting-row {
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #262626;
+      }
+
+      .check {
+        width: 18px;
+        height: 18px;
+        display: grid;
+        place-items: center;
+        color: #171717;
+      }
+
+      .progress {
+        height: 7px;
+        margin: 9px 12px 8px 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #bfc5cc;
+      }
+
+      .progress span {
+        display: block;
+        width: 24.5%;
+        height: 100%;
+        border-radius: inherit;
+        background: #183f90;
+      }
+
+      .agenda {
+        margin: 0 8px 14px;
+        color: #818181;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+
+      .lesson-card {
+        margin: 0;
+        padding: 19px 24px 17px;
+        border: 1px solid #eeeeee;
+        border-radius: 7px;
+        background: #ffffff;
+      }
+
+      .lesson-image {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .video-thumbnail {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 326 / 240;
+        display: block;
+        overflow: hidden;
+        border: 0;
+        background: #f4f4f4;
+        text-decoration: none;
+      }
+
+      .video-thumbnail img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .play-overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgb(255 255 255 / 0.12);
+      }
+
+      .play-overlay::before {
+        content: "";
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 0.88);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+      }
+
+      .play-overlay::after {
+        content: "";
+        position: absolute;
+        border-top: 16px solid transparent;
+        border-bottom: 16px solid transparent;
+        border-left: 24px solid #0e57d2;
+        transform: translateX(4px);
+      }
+
+      .lesson-title {
+        margin: 23px 0 4px;
+        color: #4c4c4c;
+        font-size: clamp(24px, 6vw, 26px);
+        line-height: 1.12;
+        font-weight: 800;
+      }
+
+      .lesson-subtitle {
+        margin: 0 0 25px;
+        color: #929292;
+        /* font-size: clamp(20px, 5.2vw, 22px); */
+        line-height: 1.18;
+        font-weight: 400;
+      }
+
+      .lesson-copy {
+        margin: 0;
+        color: #4f4f4f;
+        font-size: clamp(16px, 4.4vw, 17px);
+        line-height: 1.34;
+      }
+
+      .module-list {
+        margin: 25px 0 3px;
+        padding-left: 23px;
+        color: #969696;
+        font-size: clamp(16px, 4.4vw, 17px);
+        line-height: 1.35;
+      }
+
+      .learning-title {
+        margin: 27px 8px 24px;
+        color: #202020;
+        font-size: 25px;
+        line-height: 1.15;
+        font-weight: 800;
+      }
+
+      .learning-hint {
+        margin: 0 8px 27px;
+        color: #8b0000;
+        font-size: 16px;
+        font-style: italic;
+        line-height: 1.25;
+      }
+
+      .learning-stack {
+        display: grid;
+        gap: 3px;
+      }
+
+      .learning-card {
+        margin: 0 8px;
+        padding: 16px 15px 16px;
+        border: 1px solid #d7d7d7;
+        border-radius: 7px;
+        background: #ffffff;
+        color: #242424;
+      }
+
+      .learning-card summary {
+        list-style: none;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1.35;
+        font-weight: 800;
+      }
+
+      .learning-card summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .learning-card summary::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        margin-top: 5px;
+        flex: 0 0 auto;
+        border-top: 2px solid #222222;
+        border-left: 2px solid #222222;
+        transform: rotate(45deg);
+      }
+
+      .learning-card:not([open]) summary::after {
+        transform: rotate(225deg);
+        margin-top: 1px;
+      }
+
+      .learning-card p {
+        margin: 8px 0 0;
+        font-size: 16px;
+        line-height: 1.35;
+      }
+
+      .learning-card strong {
+        font-weight: 800;
+      }
+
+      .learning-card.is-visited {
+        border-color: #aab7d1;
+      }
+
+      .progress.is-complete span {
+        width: 100%;
+      }
+
+      .success-panel {
+        margin: 36px 12px 41px;
+        min-height: 187px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        background: #0e57d2;
+        color: #ffffff;
+        text-align: center;
+      }
+
+      .success-icon {
+        width: 42px;
+        height: 42px;
+        margin: 0 auto 24px;
+      }
+
+      .success-title {
+        margin: 0 0 6px;
+        font-size: 25px;
+        line-height: 1.1;
+        font-weight: 800;
+      }
+
+      .success-copy {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+
+      .rating-card {
+        margin: 0 12px;
+        padding: 22px 22px 25px;
+        border: 1px solid #dedede;
+        border-radius: 7px;
+        text-align: center;
+      }
+
+      .stars {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        color: #0e57d2;
+      }
+
+      .star-button {
+        width: 24px;
+        height: 24px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: #0e57d2;
+        cursor: pointer;
+      }
+
+      .star-button svg {
+        width: 24px;
+        height: 24px;
+        display: block;
+      }
+
+      .star-button path {
+        fill: transparent;
+      }
+
+      .star-button.is-filled path,
+      .star-button:hover path,
+      .star-button:hover ~ .star-button path {
+        fill: currentColor;
+      }
+
+      .stars:hover .star-button path {
+        fill: transparent;
+      }
+
+      .stars:hover .star-button:hover path,
+      .stars:hover .star-button:has(~ .star-button:hover) path {
+        fill: currentColor;
+      }
+
+      .rating-title {
+        margin: 25px 0 8px;
+        color: #222222;
+        font-size: 25px;
+        line-height: 1.1;
+        font-weight: 800;
+      }
+
+      .rating-copy {
+        margin: 0 0 24px;
+        color: #2b2b2b;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+
+      .reviewer {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 12px;
+        align-items: center;
+        text-align: left;
+      }
+
+      .reviewer img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+
+      .reviewer-name {
+        margin: 0 0 2px;
+        color: #858585;
+        font-size: 17px;
+        line-height: 1.1;
+        font-weight: 800;
+      }
+
+      .review-date {
+        margin: 0;
+        color: #a7a7a7;
+        font-size: 16px;
+        line-height: 1.1;
+      }
+
+      .submit-rating {
+        width: 126px;
+        height: 48px;
+        margin: 24px auto 0;
+        border: 0;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        background: #0e57d2;
+        color: #ffffff;
+        font: 600 16px / 1 Inter, ui-sans-serif, system-ui, sans-serif;
+        cursor: pointer;
+      }
+
+      .submit-rating:disabled {
+        background: #bfc5cc;
+        cursor: not-allowed;
+      }
+
+      .rating-status {
+        min-height: 18px;
+        margin: 12px 0 0;
+        color: #0e57d2;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .next-button {
+        width: 126px;
+        height: 48px;
+        margin: 34px 16px 0 auto;
+        border: 0;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: #0e57d2;
+        color: #ffffff;
+        font: 500 16px / 1 Inter, ui-sans-serif, system-ui, sans-serif;
+        cursor: pointer;
+      }
+
+      .next-button:disabled {
+        background: #bfc5cc;
+        color: #ffffff;
+        cursor: not-allowed;
+        opacity: 0.85;
+      }
+
+      .pagination-actions {
+        margin: 34px 16px 0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+
+      .pagination-actions .next-button {
+        margin: 0;
+      }
+
+      .prev-button {
+        width: 126px;
+        height: 48px;
+        border: 0;
+        padding: 0;
+        border-radius: 7px;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .prev-button img {
+        width: 126px;
+        height: 48px;
+        display: block;
+      }
+
+      @media (max-width: 360px) {
+        .landing-header {
+          gap: 10px;
+          padding-left: 14px;
+          padding-right: 12px;
+        }
+
+        .logo-button,
+        .landing-logo {
+          width: 120px;
+        }
+
+        .avatar {
+          width: 42px;
+          height: 42px;
+        }
+
+        .lesson-card {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+      }
+
+      @media (max-height: 740px) {
+        .landing-header {
+          height: 72px;
+        }
+
+        .landing-content {
+          padding-top: 18px;
+          padding-bottom: 24px;
+        }
+
+        .lesson-card {
+          padding-top: 14px;
+          padding-bottom: 14px;
+        }
+
+        .lesson-title {
+          margin-top: 16px;
+        }
+
+        .lesson-subtitle {
+          margin-bottom: 16px;
+        }
+
+        .next-button,
+        .pagination-actions {
+          margin-top: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen" id="splash-screen" aria-label="EzyLearn launch screen">
+      <svg class="brand" viewBox="0 0 212 58" role="img" aria-labelledby="brand-title">
+        <title id="brand-title">EzyLearn</title>
+        <g fill="none" fill-rule="evenodd">
+          <g transform="translate(2 5)">
+            <path d="M28 0 4 9.6 28 19.3l24-9.7L28 0Z" fill="var(--blue)" />
+            <path d="M9.3 18.1v23.1c8.8-4.8 18-4.7 27.3.3 5.1-2.9 10.5-4.1 16.3-3.7V15.9l-4.7 1.9v14.9c-4.1-.2-8.1.7-12 2.6V20.9L28 24.2 9.3 16.7v1.4Z" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" />
+            <path d="M8.2 24.7c-3.2-.2-5.9.2-8.2 1.2v23c8.8-4.6 18.2-4.4 28.1.5 9.1-4.4 17.7-4.8 25.9-1.3V27.5" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M40.2 25.9v-9.2" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="28" cy="29.2" r="10.8" fill="var(--blue)" />
+            <path d="m25 23.1 9 6.1-9 6.1V23.1Z" fill="#fff" />
+          </g>
+          <text x="68" y="39.5" fill="var(--text)" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800">EzyLearn</text>
+        </g>
+      </svg>
+
+      <img class="art" src="assets/Rocket.png" width="238" height="346" alt="Rocket launching" />
+
+      <button class="launch-button" id="launch-button" type="button">Launch Here</button>
+    </main>
+
+    <main class="landing" id="landing-screen" aria-label="EzyLearn landing screen" tabindex="-1" hidden>
+      <header class="landing-header">
+        <button class="logo-button" id="home-button" type="button" aria-label="Go to launch screen">
+          <img class="landing-logo" src="assets/Top Logo.png" width="248" height="124" alt="EzyLearn" />
+        </button>
+        <button class="icon-button" type="button" aria-label="Notifications">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9.7c0-3.3-2-5.9-5-6.6V2a1 1 0 1 0-2 0v1.1c-3 .7-5 3.3-5 6.6V14l-1.7 3.1A1.3 1.3 0 0 0 5.4 19h13.2a1.3 1.3 0 0 0 1.1-1.9L18 14V9.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M9.2 20.1a3 3 0 0 0 5.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="badge" aria-label="9 notifications">9</span>
+        </button>
+        <button class="icon-button" type="button" aria-label="Settings">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="m19.4 13.6.1-1.6-.1-1.6 2-1.5-2-3.4-2.4 1a7.5 7.5 0 0 0-2.8-1.6L13.9 2h-3.8l-.3 2.9A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.5-.1 1.6.1 1.6-2 1.5 2 3.4 2.4-1a7.5 7.5 0 0 0 2.8 1.6l.3 2.9h3.8l.3-2.9a7.5 7.5 0 0 0 2.8-1.6l2.4 1 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <img class="avatar" src="assets/avatar-sarah.png" width="48" height="48" alt="Sarah" />
+      </header>
+
+      <section class="landing-content">
+        <div class="greeting-row">
+          <span>Hi Sarah!</span>
+          <span class="check" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 20 20">
+              <path d="m5 10.4 3.1 3.1L15.4 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+        <div class="progress" aria-label="Course progress"><span></span></div>
+        <p class="agenda">What's on the agenda today?</p>
+
+        <article class="lesson-card">
+          <img class="lesson-image" src="assets/Image01-HM.png" width="327" height="240" alt="The Eisenhower Matrix diagram" />
+          <h1 class="lesson-title">The Eisenhower Matrix</h1>
+          <p class="lesson-subtitle">Prioritizing tasks and to-do lists</p>
+          <p class="lesson-copy">The Eisenhower Matrix is a 2x2 grid prioritization tool that helps you manage tasks by sorting them into four quadrants. Using the tool, you'll divide your tasks into four boxes based on the tasks you'll do first, the tasks you'll schedule for later, the tasks you'll delegate, tasks you'll delete.</p>
+        </article>
+
+        <button class="next-button" id="landing-next-button" type="button">
+          <span>Next</span>
+          <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </section>
+    </main>
+
+    <main class="landing" id="module-screen" aria-label="EzyLearn module intro screen" tabindex="-1" hidden>
+      <header class="landing-header">
+        <button class="logo-button home-button" type="button" aria-label="Go to launch screen">
+          <img class="landing-logo" src="assets/Top Logo.png" width="248" height="124" alt="EzyLearn" />
+        </button>
+        <button class="icon-button" type="button" aria-label="Notifications">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9.7c0-3.3-2-5.9-5-6.6V2a1 1 0 1 0-2 0v1.1c-3 .7-5 3.3-5 6.6V14l-1.7 3.1A1.3 1.3 0 0 0 5.4 19h13.2a1.3 1.3 0 0 0 1.1-1.9L18 14V9.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M9.2 20.1a3 3 0 0 0 5.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="badge" aria-label="9 notifications">9</span>
+        </button>
+        <button class="icon-button" type="button" aria-label="Settings">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="m19.4 13.6.1-1.6-.1-1.6 2-1.5-2-3.4-2.4 1a7.5 7.5 0 0 0-2.8-1.6L13.9 2h-3.8l-.3 2.9A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.5-.1 1.6.1 1.6-2 1.5 2 3.4 2.4-1a7.5 7.5 0 0 0 2.8 1.6l.3 2.9h3.8l.3-2.9a7.5 7.5 0 0 0 2.8-1.6l2.4 1 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <img class="avatar" src="assets/avatar-sarah.png" width="48" height="48" alt="Sarah" />
+      </header>
+
+      <section class="landing-content">
+        <div class="greeting-row">
+          <span>Hi Sarah!</span>
+          <span class="check" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 20 20">
+              <path d="m5 10.4 3.1 3.1L15.4 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+        <div class="progress" aria-label="Course progress"><span></span></div>
+        <p class="agenda">What's on the agenda today?</p>
+
+        <article class="lesson-card">
+          <a class="video-thumbnail" href="https://youtu.be/tLLyi50M5KM?si=cN1rLDL7O2q-t6Aq" target="_blank" rel="noopener" aria-label="Watch The Eisenhower Matrix video on YouTube">
+            <img src="https://intentioncollective.co/wp-content/uploads/2023/08/Eisenhower-Matrix.png" alt="The Eisenhower Matrix video thumbnail" />
+            <span class="play-overlay" aria-hidden="true"></span>
+          </a>
+          <h1 class="lesson-title">The Eisenhower Matrix</h1>
+          <p class="lesson-subtitle">Prioritizing tasks and to-do lists</p>
+          <ul class="module-list">
+            <li>Q1 - Do It Now - Urgent &amp; Important</li>
+            <li>Q2 - Schedule It - Not Urgent &amp; Important</li>
+            <li>Q3 - Delegate It - Urgent &amp; Not Important</li>
+            <li>Q4 - Eliminate It - Not Urgent &amp; Not Important</li>
+          </ul>
+        </article>
+
+        <div class="pagination-actions">
+          <button class="prev-button" id="module-prev-button" type="button" aria-label="Previous screen">
+            <img src="assets/Pagination Prev.png" width="126" height="48" alt="Prev" />
+          </button>
+          <button class="next-button" id="module-next-button" type="button">
+            <span>Next</span>
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <main class="landing" id="learning-screen" aria-label="EzyLearn module learning screen" tabindex="-1" hidden>
+      <header class="landing-header">
+        <button class="logo-button home-button" type="button" aria-label="Go to launch screen">
+          <img class="landing-logo" src="assets/Top Logo.png" width="248" height="124" alt="EzyLearn" />
+        </button>
+        <button class="icon-button" type="button" aria-label="Notifications">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9.7c0-3.3-2-5.9-5-6.6V2a1 1 0 1 0-2 0v1.1c-3 .7-5 3.3-5 6.6V14l-1.7 3.1A1.3 1.3 0 0 0 5.4 19h13.2a1.3 1.3 0 0 0 1.1-1.9L18 14V9.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M9.2 20.1a3 3 0 0 0 5.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="badge" aria-label="9 notifications">9</span>
+        </button>
+        <button class="icon-button" type="button" aria-label="Settings">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="m19.4 13.6.1-1.6-.1-1.6 2-1.5-2-3.4-2.4 1a7.5 7.5 0 0 0-2.8-1.6L13.9 2h-3.8l-.3 2.9A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.5-.1 1.6.1 1.6-2 1.5 2 3.4 2.4-1a7.5 7.5 0 0 0 2.8 1.6l.3 2.9h3.8l.3-2.9a7.5 7.5 0 0 0 2.8-1.6l2.4 1 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <img class="avatar" src="assets/avatar-sarah.png" width="48" height="48" alt="Sarah" />
+      </header>
+
+      <section class="landing-content">
+        <div class="greeting-row">
+          <span>Hi Sarah!</span>
+          <span class="check" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 20 20">
+              <path d="m5 10.4 3.1 3.1L15.4 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+        <div class="progress" aria-label="Course progress"><span></span></div>
+        <p class="agenda">What's on the agenda today?</p>
+
+        <h1 class="learning-title">The Eisenhower Matrix</h1>
+        <p class="learning-hint">Click the elements to learn more!</p>
+
+        <div class="learning-stack">
+          <details class="learning-card">
+            <summary>Responding to an angry client email — which quadrant?</summary>
+            <p><strong>Q1 – Do It Now.</strong> This is urgent (needs a fast response) and important (it affects a key relationship and your reputation). Handle it personally and immediately.</p>
+          </details>
+          <details class="learning-card">
+            <summary>Preparing next quarter's project plan — which quadrant?</summary>
+            <p><strong>Q2 – Schedule It.</strong> This isn't on fire today, but it's critical for your team's future success. Block focused time in your calendar — don't let Q1 fires crowd it out indefinitely.</p>
+          </details>
+          <details class="learning-card">
+            <summary>Attending a weekly status meeting you don't run — which quadrant?</summary>
+            <p><strong>Q3 – Delegate It (or Decline).</strong> If the meeting doesn't require your direct input, consider whether a teammate could attend instead, or whether you truly need to be there at all.</p>
+          </details>
+          <details class="learning-card">
+            <summary>Browsing memes between tasks — which quadrant?</summary>
+            <p><strong>Q4 – Eliminate It.</strong> This neither advances your goals nor has a deadline. While small breaks are healthy, mindless browsing during work is a classic Q4 habit worth cutting.</p>
+          </details>
+        </div>
+
+        <div class="pagination-actions">
+          <button class="prev-button" id="learning-prev-button" type="button" aria-label="Previous screen">
+            <img src="assets/Pagination Prev.png" width="126" height="48" alt="Prev" />
+          </button>
+          <button class="next-button" id="learning-next-button" type="button" disabled>
+            <span>Next</span>
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <main class="landing" id="challenge-screen" aria-label="EzyLearn challenge intro screen" tabindex="-1" hidden>
+      <header class="landing-header">
+        <button class="logo-button home-button" type="button" aria-label="Go to launch screen">
+          <img class="landing-logo" src="assets/Top Logo.png" width="248" height="124" alt="EzyLearn" />
+        </button>
+        <button class="icon-button" type="button" aria-label="Notifications">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9.7c0-3.3-2-5.9-5-6.6V2a1 1 0 1 0-2 0v1.1c-3 .7-5 3.3-5 6.6V14l-1.7 3.1A1.3 1.3 0 0 0 5.4 19h13.2a1.3 1.3 0 0 0 1.1-1.9L18 14V9.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M9.2 20.1a3 3 0 0 0 5.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="badge" aria-label="9 notifications">9</span>
+        </button>
+        <button class="icon-button" type="button" aria-label="Settings">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="m19.4 13.6.1-1.6-.1-1.6 2-1.5-2-3.4-2.4 1a7.5 7.5 0 0 0-2.8-1.6L13.9 2h-3.8l-.3 2.9A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.5-.1 1.6.1 1.6-2 1.5 2 3.4 2.4-1a7.5 7.5 0 0 0 2.8 1.6l.3 2.9h3.8l.3-2.9a7.5 7.5 0 0 0 2.8-1.6l2.4 1 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <img class="avatar" src="assets/avatar-sarah.png" width="48" height="48" alt="Sarah" />
+      </header>
+
+      <section class="landing-content">
+        <div class="greeting-row">
+          <span>Hi Sarah!</span>
+          <span class="check" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 20 20">
+              <path d="m5 10.4 3.1 3.1L15.4 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+        <div class="progress is-complete" aria-label="Course progress"><span></span></div>
+        <p class="agenda">What's on the agenda today?</p>
+
+        <section class="success-panel" aria-label="Completion message">
+          <div>
+            <svg class="success-icon" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="4" />
+              <path d="M22 11v12l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h1 class="success-title">Great Job!</h1>
+            <p class="success-copy">Learned the concept<br />in a short time!</p>
+          </div>
+        </section>
+
+        <section class="rating-card" aria-label="Rate your learning experience">
+          <div class="stars" role="radiogroup" aria-label="Select rating">
+            <button class="star-button" type="button" role="radio" aria-label="1 star" aria-checked="false" data-rating="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg></button>
+            <button class="star-button" type="button" role="radio" aria-label="2 stars" aria-checked="false" data-rating="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg></button>
+            <button class="star-button" type="button" role="radio" aria-label="3 stars" aria-checked="false" data-rating="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg></button>
+            <button class="star-button" type="button" role="radio" aria-label="4 stars" aria-checked="false" data-rating="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg></button>
+            <button class="star-button" type="button" role="radio" aria-label="5 stars" aria-checked="false" data-rating="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg></button>
+          </div>
+          <h2 class="rating-title">Rate your learning<br />experience!</h2>
+          <p class="rating-copy">Its good to hear your valuable feedback!</p>
+          <div class="reviewer">
+            <img src="assets/avatar-sarah.png" width="42" height="42" alt="Sarah Easwari" />
+            <div>
+              <p class="reviewer-name">Sarah Easwari</p>
+              <p class="review-date">12/09/2026</p>
+            </div>
+          </div>
+          <button class="submit-rating" id="submit-rating" type="button" disabled>Submit</button>
+          <p class="rating-status" id="rating-status" aria-live="polite"></p>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const launchButton = document.querySelector("#launch-button");
+      const homeButton = document.querySelector("#home-button");
+      const homeButtons = document.querySelectorAll(".home-button");
+      const landingNextButton = document.querySelector("#landing-next-button");
+      const modulePrevButton = document.querySelector("#module-prev-button");
+      const moduleNextButton = document.querySelector("#module-next-button");
+      const learningPrevButton = document.querySelector("#learning-prev-button");
+      const learningNextButton = document.querySelector("#learning-next-button");
+      const learningCards = document.querySelectorAll("#learning-screen .learning-card");
+      const starButtons = document.querySelectorAll(".star-button");
+      const submitRatingButton = document.querySelector("#submit-rating");
+      const ratingStatus = document.querySelector("#rating-status");
+      const splashScreen = document.querySelector("#splash-screen");
+      const landingScreen = document.querySelector("#landing-screen");
+      const moduleScreen = document.querySelector("#module-screen");
+      const learningScreen = document.querySelector("#learning-screen");
+      const challengeScreen = document.querySelector("#challenge-screen");
+
+      launchButton.addEventListener("click", () => {
+        splashScreen.hidden = true;
+        landingScreen.hidden = false;
+        moduleScreen.hidden = true;
+        learningScreen.hidden = true;
+        challengeScreen.hidden = true;
+        document.body.classList.add("is-landing");
+        landingScreen.focus({ preventScroll: true });
+      });
+
+      const goHome = () => {
+        landingScreen.hidden = true;
+        moduleScreen.hidden = true;
+        learningScreen.hidden = true;
+        challengeScreen.hidden = true;
+        splashScreen.hidden = false;
+        document.body.classList.remove("is-landing");
+        launchButton.focus({ preventScroll: true });
+      };
+
+      homeButton.addEventListener("click", goHome);
+      homeButtons.forEach((button) => button.addEventListener("click", goHome));
+
+      landingNextButton.addEventListener("click", () => {
+        landingScreen.hidden = true;
+        moduleScreen.hidden = false;
+        learningScreen.hidden = true;
+        challengeScreen.hidden = true;
+        document.body.classList.add("is-landing");
+        moduleScreen.focus({ preventScroll: true });
+      });
+
+      modulePrevButton.addEventListener("click", () => {
+        moduleScreen.hidden = true;
+        landingScreen.hidden = false;
+        learningScreen.hidden = true;
+        challengeScreen.hidden = true;
+        document.body.classList.add("is-landing");
+        landingScreen.focus({ preventScroll: true });
+      });
+
+      moduleNextButton.addEventListener("click", () => {
+        moduleScreen.hidden = true;
+        learningScreen.hidden = false;
+        challengeScreen.hidden = true;
+        document.body.classList.add("is-landing");
+        learningScreen.focus({ preventScroll: true });
+      });
+
+      learningCards.forEach((card) => {
+        card.querySelector("summary").addEventListener("click", () => {
+          card.dataset.visited = "true";
+          card.classList.add("is-visited");
+          learningNextButton.disabled = [...learningCards].some((item) => item.dataset.visited !== "true");
+        });
+      });
+
+      learningPrevButton.addEventListener("click", () => {
+        learningScreen.hidden = true;
+        moduleScreen.hidden = false;
+        challengeScreen.hidden = true;
+        document.body.classList.add("is-landing");
+        moduleScreen.focus({ preventScroll: true });
+      });
+
+      learningNextButton.addEventListener("click", () => {
+        if (learningNextButton.disabled) return;
+        learningScreen.hidden = true;
+        challengeScreen.hidden = false;
+        document.body.classList.add("is-landing");
+        challengeScreen.focus({ preventScroll: true });
+      });
+
+      const setRating = (rating) => {
+        starButtons.forEach((button) => {
+          const isFilled = Number(button.dataset.rating) <= rating;
+          button.classList.toggle("is-filled", isFilled);
+          button.setAttribute("aria-checked", String(Number(button.dataset.rating) === rating));
+        });
+        submitRatingButton.disabled = false;
+        submitRatingButton.dataset.rating = String(rating);
+        ratingStatus.textContent = "";
+      };
+
+      starButtons.forEach((button) => {
+        button.addEventListener("click", () => setRating(Number(button.dataset.rating)));
+      });
+
+      submitRatingButton.addEventListener("click", () => {
+        const rating = submitRatingButton.dataset.rating;
+        if (!rating) return;
+        ratingStatus.textContent = `Thanks! You submitted ${rating} out of 5 stars.`;
+        submitRatingButton.textContent = "Submitted";
+        submitRatingButton.disabled = true;
+      });
+    </script>
+  </body>
+</html>
